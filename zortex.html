@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#000000" />
+  <title>Zortex: Cyber Survivor — Space Survival Browser Game | MonoBuilt</title>
+  <meta name="description" content="Play Zortex, a browser-based space survival game with enemy waves, ship upgrades and keyboard, mouse or gamepad controls." />
+  <link rel="canonical" href="https://caca0638.github.io/zortex.html" />
+  <link rel="icon" href="/brand/avatar.png" type="image/png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Zortex: Cyber Survivor — Space Survival Browser Game | MonoBuilt" />
+  <meta property="og:description" content="Play Zortex, a browser-based space survival game with enemy waves, ship upgrades and keyboard, mouse or gamepad controls." />
+  <meta property="og:url" content="https://caca0638.github.io/zortex.html" />
+  <meta property="og:image" content="https://caca0638.github.io/brand/youtube_banner.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #000000;
+      --surface: #090b0e;
+      --surface-2: #11151a;
+      --border: rgba(255, 255, 255, 0.10);
+      --text: #f3f6f4;
+      --muted: #98a49d;
+      --accent: #b4ed5f;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 40px 18px 64px;
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand-name {
+      margin: 0;
+      font-size: clamp(1.75rem, 4vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .handle-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(180, 237, 95, 0.08);
+      border: 1px solid rgba(180, 237, 95, 0.28);
+    }
+
+    .tagline {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 52ch;
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .social-pill:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+      background: var(--surface-2);
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card-glow {
+      position: absolute;
+      top: -120px;
+      right: -80px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, color-mix(in srgb, var(--accent) 16%, transparent) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .card-head {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card-title-row h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+    }
+
+    .card-meta {
+      margin: 0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .card-meta .dot { color: var(--accent); }
+
+    .card-summary {
+      margin: 4px 0 0;
+      font-size: 0.98rem;
+      color: #d6dfd9;
+    }
+
+    .gallery {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,0.2) transparent;
+    }
+
+    .shot-btn {
+      flex: 0 0 80%;
+      max-width: 360px;
+      scroll-snap-align: start;
+      position: relative;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      background: #000000;
+      overflow: hidden;
+      cursor: pointer;
+      color: var(--text);
+      text-align: left;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .shot-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .shot-btn img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 2340 / 1080;
+      object-fit: cover;
+      background: #000000;
+    }
+    .shot-cap {
+      display: block;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: rgba(12, 15, 19, 0.96);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .highlights {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 0.9rem;
+      color: #c5d0c9;
+    }
+    .highlights li::before {
+      content: "· ";
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: opacity 0.16s ease, border-color 0.16s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #060906;
+      flex: 1 1 200px;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      flex: 1 1 160px;
+    }
+    .btn-secondary:hover { border-color: rgba(255, 255, 255, 0.38); }
+
+    footer {
+      margin-top: 42px;
+      font-size: 0.85rem;
+      color: #6b7670;
+      text-align: center;
+    }
+
+    .analytics-panel {
+      margin-bottom: 24px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+
+    .analytics-panel h2 { margin: 0; font-size: 1rem; }
+    .analytics-panel p { margin: 6px 0 12px; color: var(--muted); }
+    .analytics-panel button { flex: 0 1 auto; cursor: pointer; }
+
+    .analytics-settings {
+      min-height: 44px;
+      margin-left: 8px;
+      padding: 0 6px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* Native Lightbox Dialog */
+    dialog#lightbox {
+      margin: auto;
+      padding: 16px;
+      width: min(94vw, 920px);
+      max-height: 92vh;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 20px;
+      background: #080a0d;
+      color: var(--text);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.9);
+    }
+
+    dialog#lightbox:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog#lightbox::backdrop {
+      background: rgba(0, 0, 0, 0.84);
+      backdrop-filter: blur(6px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .dlg-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .dlg-bar h3 {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #dce5df;
+    }
+
+    .dlg-close {
+      min-height: 44px;
+      min-width: 76px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #14181e;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .dlg-close:hover { border-color: rgba(255, 255, 255, 0.4); }
+
+    #lightboxImg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 76vh;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #000000;
+    }
+
+    @media (min-width: 640px) {
+      .wrap { padding: 56px 24px 72px; }
+      .card { padding: 28px; }
+      .shot-btn { flex: 0 0 320px; }
+    }
+      .product-information h3 { margin-bottom: 6px; }
+    .product-information p, .product-information li { color: #d6dfd9; }
+    main nav { display: flex; flex-wrap: wrap; gap: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand-row">
+        <h1 class="brand-name">Zortex: Cyber Survivor</h1>
+        <a class="handle-chip" href="/">MonoBuilt</a>
+      </div>
+      <p class="tagline">Play Zortex, a browser-based space survival game with enemy waves, ship upgrades and keyboard, mouse or gamepad controls.</p>
+      <nav class="social-row" aria-label="Links"><a class="social-pill" href="https://github.com/caca0638" target="_blank" rel="noopener noreferrer">GitHub</a><a class="social-pill" href="https://instagram.com/mono_built" target="_blank" rel="noopener noreferrer">Instagram</a><a class="social-pill" href="https://youtube.com/@mono_built" target="_blank" rel="noopener noreferrer">YouTube</a></nav>
+    </header>
+
+    <section class="analytics-panel" id="analytics-panel" aria-labelledby="analytics-title" hidden>
+      <h2 id="analytics-title" tabindex="-1">Analytics preferences</h2>
+      <p>Allow Google Analytics to measure site visits and clicks on download and play links. You can change your choice in the footer.</p>
+      <div class="actions">
+        <button type="button" class="btn-secondary" data-analytics-choice="granted">Accept analytics</button>
+        <button type="button" class="btn-secondary" data-analytics-choice="denied">Reject analytics</button>
+      </div>
+    </section>
+
+    <main>
+<article class="card">
+      <div class="card-head">
+        <div class="card-title-row"><h2>Space Survival Browser Game</h2></div>
+        <p class="card-meta">Browser game</p>
+        <p class="card-summary">Pilot a ship through waves of enemies and upgrade it between fights. Play with a keyboard and mouse or a gamepad.</p>
+      </div>
+      <div class="product-information"><p>Zortex is a twin-stick space survival game. Fight through waves, build a ship loadout with weapon evolutions and collect upgrades to survive longer.</p><h3>Features</h3><ul><li>Keyboard and mouse or gamepad controls.</li><li>Ship classes, weapon evolutions and between-run hangar upgrades.</li><li>Play directly in the browser without installation.</li></ul><h3>Getting started</h3><p>Open the game using the Play Zortex button. Move with WASD or arrow keys, aim with the mouse, or use a compatible gamepad.</p></div>
+      <div class="actions">
+        <a class="btn-primary" data-product-id="zortex" data-product-event="play_click" href="/Zortex/">Play Zortex</a>
+        <a class="btn-secondary" href="https://github.com/caca0638/Zortex">Source on GitHub</a>
+      </div>
+    </article>
+<nav aria-label="Other MonoBuilt projects"><a class="social-pill" href="/">All projects</a> <a class="social-pill" href="/onyx-standby.html">Onyx StandBy</a> <a class="social-pill" href="/onyx-standby-classic.html">Onyx StandBy Classic</a> <a class="social-pill" href="/altconvert.html">AltConvert</a> <a class="social-pill" href="/android-usb-display.html">Android USB Display</a></nav>
+</main>
+
+    <footer>
+      Made by Çağatay Kendir
+      <button type="button" class="analytics-settings" id="analytics-settings" aria-controls="analytics-panel" aria-expanded="false" hidden>Analytics preferences</button>
+    </footer>
+  </div>
+
+  <dialog id="lightbox" closedby="any" aria-labelledby="lightboxTitle">
+    <div class="dlg-bar">
+      <h3 id="lightboxTitle">Screenshot</h3>
+      <form method="dialog">
+        <button type="submit" class="dlg-close">Close</button>
+      </form>
+    </div>
+    <img id="lightboxImg" src="" alt="" />
+  </dialog>
+
+  <script>
+    const dialog = document.getElementById('lightbox');
+    const dlgImg = document.getElementById('lightboxImg');
+    const dlgTitle = document.getElementById('lightboxTitle');
+
+    document.querySelectorAll('.shot-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const src = btn.getAttribute('data-full') || '';
+        const title = btn.getAttribute('data-title') || 'Screenshot';
+        dlgImg.src = src;
+        dlgImg.alt = title;
+        dlgTitle.textContent = title;
+        dialog.showModal();
+      });
+    });
+
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      dialog.addEventListener('click', (event) => {
+        if (event.target !== dialog) return;
+        const rect = dialog.getBoundingClientRect();
+        const inside = (
+          rect.top <= event.clientY &&
+          event.clientY <= rect.top + rect.height &&
+          rect.left <= event.clientX &&
+          event.clientX <= rect.left + rect.width
+        );
+        if (!inside) dialog.close();
+      });
+    }
+  </script>
+  <script src="/analytics.js" defer></script>
+</body>
+</html>

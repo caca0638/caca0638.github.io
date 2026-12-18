@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://caca0638.github.io/sitemap.xml
